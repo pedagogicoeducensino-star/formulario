@@ -355,22 +355,59 @@
     .question-card { border-left: 6px solid var(--primary); border-radius: 12px; transition: all 0.3s ease; }
     .question-card:hover { transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0,0,0,0.06); }
 
-    .option-row { display: flex; gap: 10px; margin-bottom: 10px; align-items: center; }
+    .option-row { display: flex; gap: 8px; margin-bottom: 10px; align-items: center; }
     .option-row input[type="text"] { flex: 1; }
 
     .smart-slot {
-      background: #FFFDF9; border: 1px solid #F5E9BE; padding: 18px; border-radius: 10px;
+      background: #FFFDF9; border: 1px solid #F5E9BE; padding: 16px 18px; border-radius: 10px;
       width: 100%; margin-bottom: 12px; box-sizing: border-box;
     }
-    .smart-slot-inputs { display: flex; gap: 15px; align-items: center; width: 100%; flex-wrap: wrap; }
+    .smart-slot-header {
+      display: flex; justify-content: space-between; align-items: center; gap: 10px;
+      border-bottom: 1px solid #F5E9BE; padding-bottom: 8px; margin-bottom: 10px; flex-wrap: wrap;
+    }
+    .smart-slot-actions { display: flex; align-items: center; gap: 6px; }
+    .slot-move-btn {
+      background: white; border: 1px solid #D1D5DB; border-radius: 6px; padding: 4px 9px;
+      cursor: pointer; font-weight: 700; color: var(--sidebar-bg); font-size: 0.82rem; transition: 0.15s;
+    }
+    .slot-move-btn:hover { background: #F3F4F6; border-color: var(--primary); }
+    .smart-slot-inputs { display: flex; gap: 12px; align-items: center; width: 100%; flex-wrap: wrap; }
     .smart-slot-inputs input { padding: 10px; }
     .smart-text-preview { font-weight: bold; color: var(--secondary); font-size: 0.95rem; }
+
+    .options-toolbar {
+      display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin-top: 8px;
+    }
 
     .add-btn-text {
       color: var(--sidebar-bg); background: none; border: none; font-weight: bold; cursor: pointer; padding: 5px;
       font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.5px; display: inline-flex; align-items: center; gap: 4px;
     }
     .add-btn-text:hover { color: var(--primary-hover); text-decoration: underline; }
+
+    /* Barra de Modelos Salvos */
+    .saved-templates-bar {
+      background: #FFFDF5;
+      border: 1px solid #F5E9BE;
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin-bottom: 12px;
+    }
+    .saved-templates-top {
+      display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; margin-bottom: 8px;
+    }
+    .saved-templates-top span { font-size: 0.8rem; font-weight: 700; color: var(--sidebar-bg); }
+    .template-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; min-height: 26px; align-items: center; }
+    .template-chip {
+      background: white; border: 1px solid #D1D5DB; color: var(--sidebar-bg);
+      padding: 5px 11px; border-radius: 20px; font-size: 0.8rem; font-weight: 600;
+      cursor: pointer; display: inline-flex; align-items: center; gap: 6px; transition: 0.15s;
+    }
+    .template-chip:hover { border-color: var(--secondary); background: #FFF7ED; }
+    .template-chip.active { background: var(--sidebar-bg); color: #FFFDD0; border-color: var(--sidebar-bg); }
+    .template-save-row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+    .template-save-row input { flex: 1; min-width: 180px; padding: 8px 12px; font-size: 0.86rem; background: white; }
 
     .rich-editor-container { border: 1px solid var(--border); border-radius: 8px; background: white; overflow: hidden; }
     .rich-toolbar { background: #F3F4F6; padding: 10px 15px; border-bottom: 1px solid var(--border); display: flex; gap: 8px; }
@@ -399,7 +436,7 @@
 
     .modal-form-content {
       background: white; padding: 32px; border-radius: 16px; width: 100%; max-width: 680px;
-      position: relative; box-shadow: 0 20px 40px rgba(0,0,0,0.15); border-top: 8px solid var(--secondary); max-height: 88vh; overflow-y: auto;
+      position: relative; box-shadow: 0 20px 40px rgba(0,0,0,0.15); border-top: 8px solid var(--secondary); max-height: 90vh; overflow-y: auto;
     }
     .modal-grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 15px; }
     @media (max-width: 640px) { .modal-grid-2 { grid-template-columns: 1fr; gap: 15px; } }
@@ -472,7 +509,7 @@
       border-bottom: 1px dashed #E5E7EB;
     }
     .ws-var-row:last-child { border-bottom: none; }
-    .ws-var-row input[type="text"] { padding: 8px 10px; font-size: 0.88rem; background: white; }
+    .ws-var-row input[type="text"] { padding: 8px 10px; font-size: 0.88rem; background: white; font-family: monospace; }
 
     .ws-preview-table {
       width: 100%;
@@ -489,7 +526,53 @@
       background: #ECFDF5;
       color: #065F46;
       text-transform: none;
+      font-family: monospace;
     }
+
+    .ws-msg-section {
+      background: #FFFDF7;
+      border: 1px solid #F5E9BE;
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 18px;
+    }
+    .ws-tags-box { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+    .ws-tag-pill {
+      background: #FFF4E6; border: 1px solid #F5C38B; color: var(--sidebar-bg);
+      padding: 4px 10px; border-radius: 99px; font-size: 0.78rem; font-weight: 700;
+      cursor: pointer; font-family: monospace; transition: 0.15s;
+    }
+    .ws-tag-pill:hover { background: var(--secondary); color: white; border-color: var(--secondary); }
+    .ws-validator {
+      border-radius: 8px; padding: 9px 12px; margin-top: 8px; font-size: 0.82rem;
+    }
+    .ws-validator.ok { background: #ECFDF5; border: 1px solid #A7F3D0; color: #065F46; }
+    .ws-validator.warn { background: #FFFBEB; border: 1px solid #FDE68A; color: #92400E; }
+    .ws-validator.err { background: #FEF2F2; border: 1px solid #FECACA; color: #991B1B; }
+    .ws-validator-row {
+      display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap;
+      padding: 4px 0; border-top: 1px dashed rgba(0,0,0,0.08);
+    }
+    .ws-validator-row:first-of-type { border-top: none; }
+    .ws-wa-preview {
+      background: #EBE4D6; border-radius: 10px; padding: 12px; margin-top: 10px; border: 1px solid #E5DEC9;
+    }
+    .ws-wa-bubble {
+      background: #E2F7CB; border-radius: 8px; padding: 11px 14px; font-size: 0.86rem;
+      white-space: pre-wrap; line-height: 1.48; color: #1F2C1F;
+    }
+    .ws-unresolved {
+      background: #FEE2E2; color: #B91C1C; padding: 1px 5px; border-radius: 4px; font-weight: 700;
+    }
+
+    #toast-app {
+      position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%) translateY(20px);
+      background: var(--sidebar-bg); color: #FFFDD0; padding: 12px 22px; border-radius: 10px;
+      font-size: 0.9rem; font-weight: 600; border-left: 5px solid var(--primary);
+      box-shadow: 0 10px 25px rgba(0,0,0,0.25); opacity: 0; pointer-events: none;
+      transition: all 0.25s ease; z-index: 99999;
+    }
+    #toast-app.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
     .print-container { background: white; padding: 15px 20px; border-radius: 8px; border: 1px solid #ddd; margin-top: 15px; margin-bottom: 25px; color: #000; font-family: Arial, sans-serif; }
     .print-header { display: flex; justify-content: space-between; align-items: center; border-bottom: 2px solid #000; padding-bottom: 5px; margin-bottom: 10px; }
@@ -537,7 +620,7 @@
     </div>
   </div>
 
-  <!-- BARRA LATERAL REORGANIZADA -->
+  <!-- BARRA LATERAL -->
   <div class="sidebar">
     <h2>Gestão Acadêmica<br><span style="font-size: 0.85rem; color: #FFFDD0; font-weight: normal; opacity: 0.8;">Práticas Profissionais</span></h2>
     <div class="menu-item active" id="menu-formularios" onclick="switchTab('historico', this)">📁 Formulários</div>
@@ -574,7 +657,7 @@
       </div>
     </div>
 
-    <!-- CRIADOR / EDITOR DE FORMULÁRIO (OCULTO ATÉ CLICAR EM CRIAR OU EDITAR) -->
+    <!-- CRIADOR / EDITOR DE FORMULÁRIO -->
     <div id="nova-pratica" class="tab-content">
       <div style="display:flex; justify-content:space-between; align-items:center; gap:12px; margin-bottom:20px; flex-wrap:wrap;">
         <button class="btn btn-outline" onclick="voltarParaFormularios()">← Voltar para Formulários</button>
@@ -650,6 +733,18 @@
 
         <div class="wizard-section">
           <h4 class="wizard-title"><span class="wizard-badge">3</span> Diretrizes e Regras OBRIGATÓRIAS</h4>
+          <div class="saved-templates-bar">
+            <div class="saved-templates-top">
+              <span>📌 Mensagens Salvas de Diretrizes (clique para aplicar):</span>
+              <button type="button" class="add-btn-text" style="color:var(--secondary);" onclick="novoModeloTexto('diretrizes')">+ Novo Modelo</button>
+            </div>
+            <div class="template-chips" id="chips-diretrizes"></div>
+            <div class="template-save-row">
+              <input type="text" id="titulo-modelo-diretrizes" placeholder="Nome para salvar esta mensagem (ex: Padrão Práticas Presenciais)">
+              <button type="button" class="btn" style="padding: 8px 14px; font-size:0.84rem;" id="btn-salvar-modelo-diretrizes" onclick="salvarModeloTextoAtual('diretrizes')">💾 Salvar Modelo</button>
+              <button type="button" class="btn btn-outline" style="padding: 8px 12px; font-size:0.84rem; color:#DC2626; border-color:#FCA5A5; display:none;" id="btn-excluir-modelo-diretrizes" onclick="excluirModeloTextoAtual('diretrizes')" title="Excluir modelo selecionado">🗑️</button>
+            </div>
+          </div>
           <div class="form-group">
             <label>Informações Importantes (Regras, Faltas, Vestimenta)</label>
             <div class="rich-editor-container">
@@ -665,6 +760,18 @@
 
         <div class="wizard-section">
           <h4 class="wizard-title"><span class="wizard-badge">4</span> Orientações Finais (Opcional)</h4>
+          <div class="saved-templates-bar">
+            <div class="saved-templates-top">
+              <span>📌 Mensagens Salvas de Orientações Finais (clique para aplicar):</span>
+              <button type="button" class="add-btn-text" style="color:var(--secondary);" onclick="novoModeloTexto('orientacoes')">+ Novo Modelo</button>
+            </div>
+            <div class="template-chips" id="chips-orientacoes"></div>
+            <div class="template-save-row">
+              <input type="text" id="titulo-modelo-orientacoes" placeholder="Nome para salvar esta orientação (ex: O que levar para prática)">
+              <button type="button" class="btn" style="padding: 8px 14px; font-size:0.84rem;" id="btn-salvar-modelo-orientacoes" onclick="salvarModeloTextoAtual('orientacoes')">💾 Salvar Modelo</button>
+              <button type="button" class="btn btn-outline" style="padding: 8px 12px; font-size:0.84rem; color:#DC2626; border-color:#FCA5A5; display:none;" id="btn-excluir-modelo-orientacoes" onclick="excluirModeloTextoAtual('orientacoes')" title="Excluir modelo selecionado">🗑️</button>
+            </div>
+          </div>
           <div class="form-group">
             <label>Mensagem exibida no final do formulário para o aluno (O que levar, avisos)</label>
             <div class="rich-editor-container">
@@ -819,11 +926,11 @@
 
   <!-- ================= MODAIS ================= -->
 
-  <!-- Modal Exportador WaSeller -->
+  <!-- Modal Exportador WaSeller (Aprimorado com Mensagem .txt e #tags) -->
   <div id="modalExportarWaSeller" class="modal" style="background: rgba(0,0,0,0.72);">
-    <div class="modal-form-content" style="max-width: 760px; border-top-color: var(--waseller);">
+    <div class="modal-form-content" style="max-width: 840px; border-top-color: var(--waseller);">
       <span class="close-modal" style="top:20px; right:20px;" onclick="document.getElementById('modalExportarWaSeller').style.display='none'">&times;</span>
-      <h2 style="margin-top:0; color:var(--sidebar-bg); border-bottom: 2px solid var(--border); padding-bottom:14px; font-weight: 800; font-size: 1.45rem;">📤 Exportar Contatos para WaSeller</h2>
+      <h2 style="margin-top:0; color:var(--sidebar-bg); border-bottom: 2px solid var(--border); padding-bottom:14px; font-weight: 800; font-size: 1.45rem;">📤 Exportar Contatos e Mensagem para WaSeller</h2>
 
       <div class="ws-summary-box">
         <div>
@@ -844,7 +951,7 @@
         </div>
       </div>
 
-<div style="margin-bottom:16px; padding:14px 16px; background:#F9FAFB; border-radius:10px; border:1px solid var(--border);">
+      <div style="margin-bottom:16px; padding:14px 16px; background:#F9FAFB; border-radius:10px; border:1px solid var(--border);">
         <div style="display:flex; gap:18px; align-items:center; justify-content:space-between; flex-wrap:wrap;">
           <div style="display:flex; gap:18px; flex-wrap:wrap; align-items:center;">
             <label style="margin:0; font-weight:600; text-transform:none; cursor:pointer; display:flex; align-items:center; gap:6px;">
@@ -863,7 +970,6 @@
           </div>
         </div>
 
-        <!-- Filtro de Turmas (1, várias ou todas) -->
         <div id="ws-filtro-turmas-box" style="margin-top:12px; padding-top:12px; border-top:1px dashed #D1D5DB; display:none;">
           <div style="display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; margin-bottom:8px;">
             <span style="font-size:0.84rem; font-weight:700; color:var(--sidebar-bg);">🎯 Turma(s) para exportar:</span>
@@ -878,55 +984,55 @@
 
       <div style="margin-bottom:16px;">
         <button type="button" class="btn btn-outline" id="btn-toggle-ws-vars" style="width:100%; justify-content:space-between; border-style:dashed; border-color:#CBD5E1; color:var(--sidebar-bg);" onclick="togglePainelVariaveisWaSeller()">
-          <span>⚙️ Editar Variáveis Extras (Opcional — sem marcar nada, exporta apenas Nome e Telefone)</span>
+          <span>⚙️ Colunas / #Tags Extras do Excel (padrão: numero, nome, primeiroNome)</span>
           <span id="ws-vars-arrow">▼</span>
         </button>
       </div>
 
       <div id="ws-painel-variaveis" class="ws-var-panel" style="display:none;">
         <p style="margin:0 0 12px 0; font-size:0.86rem; color:var(--text-light);">
-          Marque as colunas extras que deseja enviar para usar como <strong>{variável}</strong> ou <strong>etiqueta</strong> no WaSeller. Você pode renomear o título da coluna como preferir:
+          Marque as colunas extras para usar como <strong>#tag</strong> no WaSeller (nomes padronizados sem espaço ou acento):
         </p>
 
         <div class="ws-var-row">
           <input type="checkbox" id="ws-col-curso" onchange="atualizarPreviewWaSeller()">
           <strong style="font-size:0.88rem;">Curso do Aluno</strong>
-          <input type="text" id="ws-col-curso-nome" value="Curso" placeholder="Nome da coluna" oninput="atualizarPreviewWaSeller()">
+          <input type="text" id="ws-col-curso-nome" value="curso" placeholder="Nome da coluna" oninput="atualizarPreviewWaSeller()">
           <span style="font-size:0.78rem; color:var(--text-light);">Automático</span>
         </div>
 
         <div class="ws-var-row">
           <input type="checkbox" id="ws-col-matricula" onchange="atualizarPreviewWaSeller()">
           <strong style="font-size:0.88rem;">Matrícula</strong>
-          <input type="text" id="ws-col-matricula-nome" value="Matricula" placeholder="Nome da coluna" oninput="atualizarPreviewWaSeller()">
+          <input type="text" id="ws-col-matricula-nome" value="matricula" placeholder="Nome da coluna" oninput="atualizarPreviewWaSeller()">
           <span style="font-size:0.78rem; color:var(--text-light);">Automático</span>
         </div>
 
         <div class="ws-var-row">
           <input type="checkbox" id="ws-col-horario" onchange="atualizarPreviewWaSeller()">
           <strong style="font-size:0.88rem;">Dia / Horário</strong>
-          <input type="text" id="ws-col-horario-nome" value="Horario" placeholder="Nome da coluna" oninput="atualizarPreviewWaSeller()">
+          <input type="text" id="ws-col-horario-nome" value="horario" placeholder="Nome da coluna" oninput="atualizarPreviewWaSeller()">
           <span style="font-size:0.78rem; color:var(--text-light);">Automático</span>
         </div>
 
         <div class="ws-var-row ws-only-resultados" style="display:none;">
-          <input type="checkbox" id="ws-col-pratica" onchange="atualizarPreviewWaSeller()">
+          <input type="checkbox" id="ws-col-pratica" checked onchange="atualizarPreviewWaSeller()">
           <strong style="font-size:0.88rem;">Tema da Prática</strong>
-          <input type="text" id="ws-col-pratica-nome" value="Pratica" placeholder="Nome da coluna" oninput="atualizarPreviewWaSeller()">
+          <input type="text" id="ws-col-pratica-nome" value="pratica" placeholder="Nome da coluna" oninput="atualizarPreviewWaSeller()">
           <span style="font-size:0.78rem; color:var(--text-light);">Do Formulário</span>
         </div>
 
         <div class="ws-var-row ws-only-resultados" style="display:none;">
-          <input type="checkbox" id="ws-col-prazo" onchange="atualizarPreviewWaSeller()">
+          <input type="checkbox" id="ws-col-prazo" checked onchange="atualizarPreviewWaSeller()">
           <strong style="font-size:0.88rem;">Data Limite</strong>
-          <input type="text" id="ws-col-prazo-nome" value="Prazo" placeholder="Nome da coluna" oninput="atualizarPreviewWaSeller()">
+          <input type="text" id="ws-col-prazo-nome" value="prazo" placeholder="Nome da coluna" oninput="atualizarPreviewWaSeller()">
           <span style="font-size:0.78rem; color:var(--text-light);">Do Formulário</span>
         </div>
 
         <div class="ws-var-row ws-only-resultados" style="display:none;">
-          <input type="checkbox" id="ws-col-link" onchange="atualizarPreviewWaSeller()">
+          <input type="checkbox" id="ws-col-link" checked onchange="atualizarPreviewWaSeller()">
           <strong style="font-size:0.88rem;">Link do Formulário</strong>
-          <input type="text" id="ws-col-link-nome" value="Link" placeholder="Nome da coluna" oninput="atualizarPreviewWaSeller()">
+          <input type="text" id="ws-col-link-nome" value="link" placeholder="Nome da coluna" oninput="atualizarPreviewWaSeller()">
           <span style="font-size:0.78rem; color:var(--text-light);">Do Formulário</span>
         </div>
 
@@ -939,20 +1045,62 @@
         </div>
       </div>
 
-      <div style="margin-bottom:20px;">
+      <!-- MENSAGEM DAS PRÁTICAS PROFISSIONAIS COM #TAGS E EXPORTAÇÃO .TXT -->
+      <div class="ws-msg-section">
+        <div class="saved-templates-top" style="margin-bottom:8px;">
+          <span style="font-size:0.9rem;">💬 Mensagem das Práticas Profissionais (com #tags para WaSeller)</span>
+          <button type="button" class="add-btn-text" style="color:var(--secondary);" onclick="novoModeloTexto('waseller')">+ Nova Mensagem</button>
+        </div>
+
+        <div class="template-chips" id="chips-waseller"></div>
+
+        <div class="template-save-row" style="margin-bottom:10px;">
+          <input type="text" id="titulo-modelo-waseller" placeholder="Título para salvar esta mensagem (ex: Convite Prática Profissional)">
+          <button type="button" class="btn" style="padding: 8px 14px; font-size:0.84rem;" id="btn-salvar-modelo-waseller" onclick="salvarModeloTextoAtual('waseller')">💾 Salvar Modelo</button>
+          <button type="button" class="btn btn-outline" style="padding: 8px 12px; font-size:0.84rem; color:#DC2626; border-color:#FCA5A5; display:none;" id="btn-excluir-modelo-waseller" onclick="excluirModeloTextoAtual('waseller')" title="Excluir mensagem">🗑️</button>
+        </div>
+
+        <div style="font-size:0.78rem; color:var(--text-light); margin-bottom:6px;">Clique nas tags para inserir no texto:</div>
+        <div class="ws-tags-box" id="ws-tags-box"></div>
+
+        <textarea id="ws-msg-template" style="min-height:115px; background:white; line-height:1.45;" oninput="validarEAtualizarPreviewMsgWaSeller()" placeholder="Olá, #primeiroNome! Tudo bem? Segue o link da prática #pratica (prazo até #prazo): #link"></textarea>
+
+        <div id="ws-validator-panel" class="ws-validator ok"></div>
+
+        <div class="ws-wa-preview">
+          <div style="display:flex; justify-content:space-between; align-items:center; font-size:0.78rem; color:var(--sidebar-bg); font-weight:700; margin-bottom:6px; gap:8px; flex-wrap:wrap;">
+            <span id="ws-wa-preview-info">Prévia da mensagem</span>
+            <div style="display:flex; gap:4px;">
+              <button type="button" class="slot-move-btn" onclick="mudarPreviewMsgWaSeller(-1)">◀</button>
+              <button type="button" class="slot-move-btn" onclick="mudarPreviewMsgWaSeller(1)">▶</button>
+            </div>
+          </div>
+          <div class="ws-wa-bubble" id="ws-wa-preview-bubble"></div>
+        </div>
+      </div>
+
+      <div style="margin-bottom:18px;">
         <span style="font-size:0.8rem; font-weight:700; color:var(--text-light); text-transform:uppercase;">Prévia da planilha (3 primeiros contatos):</span>
         <div style="overflow-x:auto;">
           <table class="ws-preview-table" id="ws-preview-table"></table>
         </div>
       </div>
 
-      <button type="button" class="btn btn-waseller" style="width:100%; padding:16px; font-size:1.05rem; border-radius:10px;" onclick="baixarPlanilhaWaSeller()">
-        📥 Baixar Planilha Pronta para o WaSeller
-      </button>
+      <div style="display:flex; gap:10px; flex-wrap:wrap;">
+        <button type="button" class="btn btn-waseller" style="flex:2; min-width:220px; padding:15px; font-size:1rem; border-radius:10px;" onclick="baixarPlanilhaWaSeller()">
+          📥 Baixar Planilha WaSeller
+        </button>
+        <button type="button" class="btn btn-secondary" style="flex:1.3; min-width:190px; padding:15px; font-size:0.95rem; border-radius:10px;" onclick="baixarMensagemTxtWaSeller()">
+          📄 Baixar Mensagem (.txt)
+        </button>
+        <button type="button" class="btn btn-outline" style="padding:15px 18px; font-size:0.92rem; border-radius:10px;" onclick="copiarMensagemWaSeller()">
+          📋 Copiar Texto
+        </button>
+      </div>
     </div>
   </div>
 
-  <!-- Modal Opções Importação (Sincronizar vs Substituir) -->
+  <!-- Modal Opções Importação -->
   <div id="modalOpcoesImportacao" class="modal" style="background: rgba(0,0,0,0.7);">
     <div class="modal-form-content" style="max-width: 550px; text-align:center;">
       <span class="close-modal" style="top:20px; right:20px;" onclick="document.getElementById('modalOpcoesImportacao').style.display='none'">&times;</span>
@@ -990,7 +1138,10 @@
       <h2 id="modal-aluno-title" style="margin-top:0; color:var(--sidebar-bg); border-bottom: 2px solid var(--border); padding-bottom:15px; font-weight: 800; font-size: 1.5rem;">Adicionar Aluno Manual</h2>
 
       <div class="modal-grid-2">
-        <div class="form-group"><label>Matrícula</label><input type="text" id="add-mat"></div>
+        <div class="form-group">
+          <label>Matrícula (Somente Números)</label>
+          <input type="text" id="add-mat" inputmode="numeric" pattern="[0-9]*" placeholder="Digite apenas números" oninput="this.value = this.value.replace(/\D/g, '')">
+        </div>
         <div class="form-group">
           <label>Curso</label>
           <select id="add-curso"></select>
@@ -1087,6 +1238,8 @@
     </div>
   </div>
 
+  <div id="toast-app"></div>
+
   <script>
     const API_URL = 'https://script.google.com/macros/s/AKfycbxz6CzvGvOH3C3cA1nxnr2eBvfH4c5xpjgVij5aDdMTayZhkIWOaWkiT6s46NcCB6sK/exec';
     const SITE_ALUNO_URL = 'https://pedagogicoeducensino-star.github.io/formulario/FormularioAluno.html';
@@ -1107,6 +1260,12 @@
     let wsOrigemAtual = 'banco';
     let wsListaAvulsa = [];
     let wsNomeArquivoBase = 'Contatos_WaSeller';
+    let wsPreviewIndex = 0;
+    let wsMatrizAtual = { cabecalho: [], linhas: [], objetos: [] };
+
+    // Modelos salvos (Diretrizes, Orientações Finais e Mensagens WaSeller)
+    let modelosTextoCache = [];
+    let modeloSelecionadoId = { diretrizes: '', orientacoes: '', waseller: '' };
 
     let turmasDisponiveis = [
       "Assistente em Administração", "Atendente de Farmácia", "Cuidador de Idosos",
@@ -1114,10 +1273,28 @@
       "Operador de Caixa", "Secretariado", "Telemarketing"
     ];
 
+    function mostrarToast(msg) {
+      const t = document.getElementById('toast-app');
+      if (!t) return;
+      t.innerText = msg;
+      t.classList.add('show');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => t.classList.remove('show'), 3200);
+    }
+
+    function escapeAttr(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/"/g, '&quot;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;');
+    }
+
     window.addEventListener('DOMContentLoaded', () => {
       verificarSessaoLogin();
       renderizarDropdownTurmas();
       addQuestion();
+      carregarModelosTexto();
 
       fetch(API_URL + "?action=buscarAlunos")
         .then(r => r.json())
@@ -1138,6 +1315,135 @@
         if (options) options.style.display = 'none';
       }
     });
+
+    // =========================================================================
+    // MODELOS SALVOS (DIRETRIZES, ORIENTAÇÕES FINAIS E WASELLER)
+    // =========================================================================
+
+    function carregarModelosTexto() {
+      try {
+        const local = JSON.parse(localStorage.getItem('educ_modelos_texto_v1') || '[]');
+        if (Array.isArray(local)) {
+          modelosTextoCache = local;
+          renderizarTodosChipsModelos();
+        }
+      } catch (e) {}
+
+      fetch(API_URL + "?action=buscarModelosTexto")
+        .then(r => r.json())
+        .then(dados => {
+          if (Array.isArray(dados)) {
+            modelosTextoCache = dados;
+            localStorage.setItem('educ_modelos_texto_v1', JSON.stringify(dados));
+            renderizarTodosChipsModelos();
+          }
+        })
+        .catch(() => {});
+    }
+
+    function renderizarTodosChipsModelos() {
+      ['diretrizes', 'orientacoes', 'waseller'].forEach(renderizarChipsModelo);
+    }
+
+    function renderizarChipsModelo(tipo) {
+      const container = document.getElementById(`chips-${tipo}`);
+      if (!container) return;
+      const filtrados = modelosTextoCache.filter(m => m.tipo === tipo);
+
+      if (filtrados.length === 0) {
+        container.innerHTML = `<span style="font-size:0.78rem; color:var(--text-light);">Nenhum modelo salvo ainda. Digite abaixo, dê um nome e clique em "Salvar Modelo".</span>`;
+        return;
+      }
+
+      container.innerHTML = filtrados.map(m => {
+        const ativo = String(modeloSelecionadoId[tipo]) === String(m.id);
+        return `<button type="button" class="template-chip ${ativo ? 'active' : ''}" onclick="aplicarModeloTexto('${tipo}', '${escapeAttr(m.id)}')">📄 ${escapeAttr(m.titulo)}</button>`;
+      }).join('');
+    }
+
+    function aplicarModeloTexto(tipo, id) {
+      const modelo = modelosTextoCache.find(m => String(m.id) === String(id));
+      if (!modelo) return;
+
+      modeloSelecionadoId[tipo] = modelo.id;
+      document.getElementById(`titulo-modelo-${tipo}`).value = modelo.titulo;
+      document.getElementById(`btn-salvar-modelo-${tipo}`).innerText = "💾 Atualizar Modelo";
+      document.getElementById(`btn-excluir-modelo-${tipo}`).style.display = "inline-flex";
+
+      if (tipo === 'diretrizes') {
+        document.getElementById('form-desc').innerHTML = modelo.conteudo;
+      } else if (tipo === 'orientacoes') {
+        document.getElementById('form-desc-final').innerHTML = modelo.conteudo;
+      } else if (tipo === 'waseller') {
+        document.getElementById('ws-msg-template').value = modelo.conteudo;
+        validarEAtualizarPreviewMsgWaSeller();
+      }
+
+      renderizarChipsModelo(tipo);
+      mostrarToast(`Modelo "${modelo.titulo}" aplicado!`);
+    }
+
+    function novoModeloTexto(tipo) {
+      modeloSelecionadoId[tipo] = '';
+      document.getElementById(`titulo-modelo-${tipo}`).value = '';
+      document.getElementById(`btn-salvar-modelo-${tipo}`).innerText = "💾 Salvar Modelo";
+      document.getElementById(`btn-excluir-modelo-${tipo}`).style.display = "none";
+      renderizarChipsModelo(tipo);
+      document.getElementById(`titulo-modelo-${tipo}`).focus();
+    }
+
+    function salvarModeloTextoAtual(tipo) {
+      const titulo = document.getElementById(`titulo-modelo-${tipo}`).value.trim();
+      let conteudo = '';
+      if (tipo === 'diretrizes') conteudo = document.getElementById('form-desc').innerHTML.trim();
+      else if (tipo === 'orientacoes') conteudo = document.getElementById('form-desc-final').innerHTML.trim();
+      else if (tipo === 'waseller') conteudo = document.getElementById('ws-msg-template').value.trim();
+
+      if (!titulo) {
+        alert("Digite um nome para o modelo antes de salvar.");
+        document.getElementById(`titulo-modelo-${tipo}`).focus();
+        return;
+      }
+      if (!conteudo) {
+        alert("O texto do modelo está vazio.");
+        return;
+      }
+
+      const id = modeloSelecionadoId[tipo] || ('MOD_' + Date.now());
+      const obj = { id, tipo, titulo, conteudo, atualizadoEm: new Date().toLocaleString('pt-BR') };
+      const idx = modelosTextoCache.findIndex(m => String(m.id) === String(id));
+      if (idx >= 0) modelosTextoCache[idx] = obj;
+      else modelosTextoCache.push(obj);
+
+      modeloSelecionadoId[tipo] = id;
+      localStorage.setItem('educ_modelos_texto_v1', JSON.stringify(modelosTextoCache));
+      document.getElementById(`btn-salvar-modelo-${tipo}`).innerText = "💾 Atualizar Modelo";
+      document.getElementById(`btn-excluir-modelo-${tipo}`).style.display = "inline-flex";
+      renderizarChipsModelo(tipo);
+      mostrarToast(`Modelo "${titulo}" salvo!`);
+
+      fetch(API_URL, {
+        method: 'POST',
+        body: JSON.stringify({ action: 'salvarModeloTexto', id, tipo, titulo, conteudo })
+      }).catch(() => {});
+    }
+
+    function excluirModeloTextoAtual(tipo) {
+      const id = modeloSelecionadoId[tipo];
+      if (!id) return;
+      const modelo = modelosTextoCache.find(m => String(m.id) === String(id));
+      if (!modelo || !confirm(`Excluir o modelo "${modelo.titulo}"?`)) return;
+
+      modelosTextoCache = modelosTextoCache.filter(m => String(m.id) !== String(id));
+      localStorage.setItem('educ_modelos_texto_v1', JSON.stringify(modelosTextoCache));
+      novoModeloTexto(tipo);
+      mostrarToast(`Modelo "${modelo.titulo}" excluído.`);
+
+      fetch(API_URL, {
+        method: 'POST',
+        body: JSON.stringify({ action: 'excluirModeloTexto', id })
+      }).catch(() => {});
+    }
 
     // =========================================================================
     // NAVEGAÇÃO E CRIADOR SOB DEMANDA
@@ -1167,6 +1473,8 @@
       document.getElementById('form-desc').innerHTML = '1. Prática OBRIGATÓRIA: o não comparecimento sem JUSTIFICATIVA gerará FALTA...';
       document.getElementById('form-desc-final').innerHTML = 'Traga sua garrafa de água.<br>Leve um caderno ou agenda para anotações.<br>Não se esqueça de uma caneta.<br><br>Lembre-se: a dedicação nas aulas práticas é um passo essencial para o sucesso na sua carreira!';
       document.getElementById('questions-container').innerHTML = '';
+      novoModeloTexto('diretrizes');
+      novoModeloTexto('orientacoes');
       addQuestion();
 
       switchTab('nova-pratica', document.getElementById('menu-formularios'));
@@ -1177,8 +1485,30 @@
     }
 
     // =========================================================================
-    // MOTOR DE HIGIENIZAÇÃO E EXPORTAÇÃO WASELLER (SUBSTITUI O VBA)
+    // MOTOR DE HIGIENIZAÇÃO, #TAGS E EXPORTAÇÃO WASELLER (PADRÃO v5.1)
     // =========================================================================
+
+    function sanitizarTagWaSeller(str) {
+      const raw = String(str || '').trim().replace(/^#/, '');
+      if (raw === 'primeiroNome') return raw;
+      return raw
+        .normalize('NFD')
+        .replace(/[\u0300-\u036f]/g, '')
+        .toLowerCase()
+        .replace(/[\s.\-\/]+/g, '_')
+        .replace(/[^a-z0-9_]/g, '')
+        .replace(/_+/g, '_')
+        .replace(/^_|_$/g, '') || 'campo';
+    }
+
+    function escapeRegexJS(s) {
+      return String(s).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    }
+
+    function replaceExactTagWS(text, tagWithoutHash, replacement) {
+      const rx = new RegExp('#' + escapeRegexJS(tagWithoutHash) + '(?![a-zA-Z0-9_À-ÿ])', 'g');
+      return text.replace(rx, () => String(replacement));
+    }
 
     function limparNomeWaSeller(nome) {
       if (!nome) return "";
@@ -1233,27 +1563,42 @@
       return incluirDDI55 ? ('55' + numeroNacional) : numeroNacional;
     }
 
-function abrirModalWaSeller(origem) {
+    function abrirModalWaSeller(origem) {
       if (origem === 'resultados' && !dadosRelatorioGlobal) {
         alert("Selecione um formulário primeiro na aba Resultados.");
         return;
       }
 
       wsOrigemAtual = origem;
+      wsPreviewIndex = 0;
       const boxFiltroRes = document.getElementById('ws-filtro-resultados-box');
       const rowsOnlyRes = document.querySelectorAll('.ws-only-resultados');
 
       if (origem === 'resultados') {
         boxFiltroRes.style.display = 'block';
         rowsOnlyRes.forEach(r => r.style.display = 'grid');
+        if (!document.getElementById('ws-msg-template').value.trim()) {
+          document.getElementById('ws-msg-template').value =
+            'Olá, *#primeiroNome*! Tudo bem?\n\n' +
+            'Não se esqueça de agendar sua participação na prática profissional: *#pratica*.\n' +
+            '📅 Prazo limite: *#prazo*\n' +
+            '🔗 Acesse o formulário aqui: #link\n\n' +
+            'Qualquer dúvida, estamos à disposição!';
+        }
       } else if (origem === 'banco') {
         boxFiltroRes.style.display = 'none';
         rowsOnlyRes.forEach(r => r.style.display = 'none');
+        if (!document.getElementById('ws-msg-template').value.trim()) {
+          document.getElementById('ws-msg-template').value =
+            'Olá, *#primeiroNome*! Tudo bem?\n\n' +
+            'Passando para enviar um aviso importante da coordenação da Educ Centro de Ensino.';
+        }
       }
 
       document.getElementById('ws-painel-variaveis').style.display = 'none';
       document.getElementById('ws-vars-arrow').innerText = '▼';
 
+      renderizarChipsModelo('waseller');
       popularFiltroTurmasWaSeller();
       atualizarPreviewWaSeller();
       document.getElementById('modalExportarWaSeller').style.display = 'flex';
@@ -1275,7 +1620,6 @@ function abrirModalWaSeller(origem) {
         fonteCursos = wsListaAvulsa.map(a => a.curso);
       }
 
-      // Lista única de turmas existentes na origem atual
       const mapaUnico = new Map();
       fonteCursos.forEach(c => {
         const limpo = String(c || '').trim();
@@ -1293,16 +1637,15 @@ function abrirModalWaSeller(origem) {
 
       box.style.display = 'block';
 
-      // Se abriu do Banco já filtrando uma turma na tela, começa com só ela marcada; senão marca todas
       const turmaTelaBanco = wsOrigemAtual === 'banco' ? document.getElementById('filtro-turma-visual').value : 'Todas';
       const turmaTelaNorm = normalizar(turmaTelaBanco);
 
       turmasOrdenadas.forEach(turma => {
         const marcado = (turmaTelaBanco === 'Todas' || normalizar(turma) === turmaTelaNorm);
-        const safeVal = turma.replace(/"/g, '&quot;');
+        const safeVal = escapeAttr(turma);
         const label = document.createElement('label');
         label.style = "margin:0; padding:6px 11px; background:white; border:1px solid #D1D5DB; border-radius:20px; font-size:0.82rem; font-weight:600; text-transform:none; letter-spacing:0; cursor:pointer; display:inline-flex; align-items:center; gap:6px; color:var(--sidebar-bg);";
-        label.innerHTML = `<input type="checkbox" class="ws-turma-check" value="${safeVal}" ${marcado ? 'checked' : ''} onchange="atualizarPreviewWaSeller()"> ${turma}`;
+        label.innerHTML = `<input type="checkbox" class="ws-turma-check" value="${safeVal}" ${marcado ? 'checked' : ''} onchange="atualizarPreviewWaSeller()"> ${escapeAttr(turma)}`;
         container.appendChild(label);
       });
     }
@@ -1385,8 +1728,8 @@ function abrirModalWaSeller(origem) {
       div.className = 'ws-var-row ws-fixed-var-row';
       div.style.gridTemplateColumns = '1fr 1.3fr auto';
       div.innerHTML = `
-        <input type="text" class="ws-fixed-key" value="${nomeCol}" placeholder="Coluna (ex: Etiqueta, Origem)" oninput="atualizarPreviewWaSeller()">
-        <input type="text" class="ws-fixed-val" value="${valorFixo}" placeholder="Valor fixo (ex: Pendente Prática)" oninput="atualizarPreviewWaSeller()">
+        <input type="text" class="ws-fixed-key" value="${escapeAttr(nomeCol)}" placeholder="tag (ex: etiqueta, sala)" oninput="atualizarPreviewWaSeller()">
+        <input type="text" class="ws-fixed-val" value="${escapeAttr(valorFixo)}" placeholder="Valor fixo (ex: Prática Obrigatória)" oninput="atualizarPreviewWaSeller()">
         <button type="button" style="color:#DC2626; background:none; border:none; cursor:pointer; font-weight:bold; font-size:1.1rem;" onclick="this.parentElement.remove(); atualizarPreviewWaSeller();" title="Remover">✕</button>
       `;
       container.appendChild(div);
@@ -1398,46 +1741,52 @@ function abrirModalWaSeller(origem) {
       const removerDup = document.getElementById('ws-remover-duplicados').checked;
 
       const colunas = [
-        { tipo: 'nome', titulo: 'Nome' },
-        { tipo: 'telefone', titulo: 'Telefone' }
+        { tipo: 'telefone', titulo: 'numero' },
+        { tipo: 'nome', titulo: 'nome' },
+        { tipo: 'primeiroNome', titulo: 'primeiroNome' }
       ];
 
       if (document.getElementById('ws-col-curso').checked) {
-        colunas.push({ tipo: 'curso', titulo: document.getElementById('ws-col-curso-nome').value.trim() || 'Curso' });
+        colunas.push({ tipo: 'curso', titulo: sanitizarTagWaSeller(document.getElementById('ws-col-curso-nome').value || 'curso') });
       }
       if (document.getElementById('ws-col-matricula').checked) {
-        colunas.push({ tipo: 'matricula', titulo: document.getElementById('ws-col-matricula-nome').value.trim() || 'Matricula' });
+        colunas.push({ tipo: 'matricula', titulo: sanitizarTagWaSeller(document.getElementById('ws-col-matricula-nome').value || 'matricula') });
       }
       if (document.getElementById('ws-col-horario').checked) {
-        colunas.push({ tipo: 'horario', titulo: document.getElementById('ws-col-horario-nome').value.trim() || 'Horario' });
+        colunas.push({ tipo: 'horario', titulo: sanitizarTagWaSeller(document.getElementById('ws-col-horario-nome').value || 'horario') });
       }
       if (wsOrigemAtual === 'resultados') {
         if (document.getElementById('ws-col-pratica').checked) {
-          colunas.push({ tipo: 'pratica', titulo: document.getElementById('ws-col-pratica-nome').value.trim() || 'Pratica' });
+          colunas.push({ tipo: 'pratica', titulo: sanitizarTagWaSeller(document.getElementById('ws-col-pratica-nome').value || 'pratica') });
         }
         if (document.getElementById('ws-col-prazo').checked) {
-          colunas.push({ tipo: 'prazo', titulo: document.getElementById('ws-col-prazo-nome').value.trim() || 'Prazo' });
+          colunas.push({ tipo: 'prazo', titulo: sanitizarTagWaSeller(document.getElementById('ws-col-prazo-nome').value || 'prazo') });
         }
         if (document.getElementById('ws-col-link').checked) {
-          colunas.push({ tipo: 'link', titulo: document.getElementById('ws-col-link-nome').value.trim() || 'Link' });
+          colunas.push({ tipo: 'link', titulo: sanitizarTagWaSeller(document.getElementById('ws-col-link-nome').value || 'link') });
         }
       }
 
       document.querySelectorAll('.ws-fixed-var-row').forEach(row => {
-        const k = row.querySelector('.ws-fixed-key').value.trim();
+        const kRaw = row.querySelector('.ws-fixed-key').value.trim();
+        const k = sanitizarTagWaSeller(kRaw);
         const v = row.querySelector('.ws-fixed-val').value.trim();
-        if (k) colunas.push({ tipo: 'fixa', titulo: k, valor: v });
+        if (kRaw) {
+          colunas.push({ tipo: 'fixa', titulo: k, valor: v });
+        }
       });
 
       const registros = coletarRegistrosBaseWaSeller();
       const cabecalho = colunas.map(c => c.titulo);
       const linhas = [];
+      const objetos = [];
       const telefonesVistos = new Set();
       let duplicadosIgnorados = 0;
 
       registros.forEach(reg => {
         const nomeLimpo = limparNomeWaSeller(reg.nome);
         if (!nomeLimpo) return;
+        const primeiroNome = nomeLimpo.split(' ')[0] || nomeLimpo;
 
         (reg.telefones || []).forEach(telRaw => {
           const telLimpo = higienizarTelefoneWaSeller(telRaw, incluir55);
@@ -1449,24 +1798,157 @@ function abrirModalWaSeller(origem) {
           }
           telefonesVistos.add(telLimpo);
 
+          const objLinha = {};
           const linha = colunas.map(col => {
-            if (col.tipo === 'nome') return nomeLimpo;
-            if (col.tipo === 'telefone') return telLimpo;
-            if (col.tipo === 'fixa') return col.valor || '';
-            return String(reg[col.tipo] || '').trim();
+            let val = '';
+            if (col.tipo === 'telefone') val = telLimpo;
+            else if (col.tipo === 'nome') val = nomeLimpo;
+            else if (col.tipo === 'primeiroNome') val = primeiroNome;
+            else if (col.tipo === 'fixa') val = col.valor || '';
+            else val = String(reg[col.tipo] || '').trim();
+            objLinha[col.titulo] = val;
+            return val;
           });
           linhas.push(linha);
+          objetos.push(objLinha);
         });
       });
 
-      return { cabecalho, linhas, totalAlunos: registros.length, duplicadosIgnorados };
+      return { cabecalho, linhas, objetos, totalAlunos: registros.length, duplicadosIgnorados };
+    }
+
+    function inserirTagMsgWaSeller(tag) {
+      const ta = document.getElementById('ws-msg-template');
+      const s = ta.selectionStart || 0;
+      const e = ta.selectionEnd || 0;
+      ta.value = ta.value.substring(0, s) + tag + ta.value.substring(e);
+      ta.focus();
+      ta.selectionStart = ta.selectionEnd = s + tag.length;
+      validarEAtualizarPreviewMsgWaSeller();
+    }
+
+    function mudarPreviewMsgWaSeller(delta) {
+      if (!wsMatrizAtual.objetos.length) return;
+      wsPreviewIndex = (wsPreviewIndex + delta + wsMatrizAtual.objetos.length) % wsMatrizAtual.objetos.length;
+      validarEAtualizarPreviewMsgWaSeller();
+    }
+
+    function validarEAtualizarPreviewMsgWaSeller() {
+      const tagsAtivas = wsMatrizAtual.cabecalho.filter(t => t !== 'numero');
+      const tagsBox = document.getElementById('ws-tags-box');
+      if (tagsBox) {
+        tagsBox.innerHTML = tagsAtivas.map(t => `<span class="ws-tag-pill" onclick="inserirTagMsgWaSeller('#${t}')">#${t}</span>`).join('');
+      }
+
+      const msg = document.getElementById('ws-msg-template').value;
+      const panel = document.getElementById('ws-validator-panel');
+      const setAtivas = new Set(wsMatrizAtual.cabecalho);
+      const erros = [];
+
+      const mapaAutoAtivar = {
+        curso: 'ws-col-curso',
+        matricula: 'ws-col-matricula',
+        horario: 'ws-col-horario',
+        pratica: 'ws-col-pratica',
+        prazo: 'ws-col-prazo',
+        link: 'ws-col-link'
+      };
+
+      if (/@nome\b/i.test(msg)) {
+        erros.push({
+          texto: 'Você usou <strong>@nome</strong>, mas o WaSeller utiliza <strong>#primeiroNome</strong>.',
+          label: 'Trocar para #primeiroNome',
+          acao: () => {
+            document.getElementById('ws-msg-template').value = msg.replace(/@nome\b/gi, '#primeiroNome');
+            validarEAtualizarPreviewMsgWaSeller();
+          }
+        });
+      }
+
+      const encontradas = new Set();
+      const rx = /#([a-zA-Z0-9_À-ÿ.-]+)/g;
+      let m;
+      while ((m = rx.exec(msg)) !== null) {
+        const tok = m[1].replace(/[.!?,;:*]+$/, '');
+        if (tok) encontradas.add(tok);
+      }
+
+      encontradas.forEach(tag => {
+        if (setAtivas.has(tag)) return;
+        const norm = sanitizarTagWaSeller(tag);
+        const cbId = mapaAutoAtivar[norm];
+        if (cbId && document.getElementById(cbId)) {
+          const isOnlyRes = ['pratica', 'prazo', 'link'].includes(norm);
+          if (!isOnlyRes || wsOrigemAtual === 'resultados') {
+            erros.push({
+              texto: `A tag <strong>#${tag}</strong> está no texto, mas a coluna ainda está desmarcada.`,
+              label: `Ativar coluna #${norm}`,
+              acao: () => {
+                document.getElementById(cbId).checked = true;
+                if (tag !== norm) {
+                  document.getElementById('ws-msg-template').value = replaceExactTagWS(document.getElementById('ws-msg-template').value, tag, '#' + norm);
+                }
+                atualizarPreviewWaSeller();
+              }
+            });
+            return;
+          }
+        }
+        erros.push({
+          texto: `A tag <strong>#${tag}</strong> não existe nas colunas marcadas da planilha.`,
+          label: `Criar campo #${norm}`,
+          acao: () => {
+            document.getElementById('ws-painel-variaveis').style.display = 'block';
+            document.getElementById('ws-vars-arrow').innerText = '▲';
+            adicionarVariavelFixaWaSeller(norm, '');
+          }
+        });
+      });
+
+      window._wsAcoesFix = [];
+      if (!msg.trim()) {
+        panel.className = 'ws-validator warn';
+        panel.innerHTML = 'Digite uma mensagem acima ou selecione um modelo salvo para exportar o arquivo .txt com as #tags.';
+      } else if (erros.length > 0) {
+        panel.className = 'ws-validator err';
+        panel.innerHTML = `<strong>⚠️ Atenção nas #tags antes de disparar:</strong>` + erros.map((e, i) => {
+          window._wsAcoesFix[i] = e.acao;
+          return `<div class="ws-validator-row"><span>${e.texto}</span><button type="button" class="slot-move-btn" style="background:var(--secondary); color:white; border:none;" onclick="window._wsAcoesFix[${i}]()">${e.label}</button></div>`;
+        }).join('');
+      } else {
+        panel.className = 'ws-validator ok';
+        panel.innerHTML = '✅ <strong>Tudo validado!</strong> Todas as #tags do texto batem exatamente com as colunas da planilha.';
+      }
+
+      const infoEl = document.getElementById('ws-wa-preview-info');
+      const bubbleEl = document.getElementById('ws-wa-preview-bubble');
+      if (!wsMatrizAtual.objetos.length) {
+        infoEl.innerText = 'Prévia da mensagem (0 contatos)';
+        bubbleEl.innerText = 'Nenhum contato válido selecionado.';
+        return;
+      }
+
+      if (wsPreviewIndex >= wsMatrizAtual.objetos.length) wsPreviewIndex = 0;
+      const obj = wsMatrizAtual.objetos[wsPreviewIndex];
+      infoEl.innerText = `Contato ${wsPreviewIndex + 1} de ${wsMatrizAtual.objetos.length} • ${obj.nome} (${obj.numero})`;
+
+      let txt = msg || '(Mensagem vazia)';
+      Object.keys(obj)
+        .sort((a, b) => b.length - a.length)
+        .forEach(k => {
+          txt = replaceExactTagWS(txt, k, obj[k] ?? '');
+        });
+
+      let safeHtml = txt.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+      safeHtml = safeHtml.replace(/\*([^*\n]+)\*/g, '<strong>$1</strong>');
+      safeHtml = safeHtml.replace(/#([a-zA-Z0-9_À-ÿ.-]+)/g, '<span class="ws-unresolved">#$1</span>');
+      bubbleEl.innerHTML = safeHtml;
     }
 
     function atualizarPreviewWaSeller() {
       const filtroTurmas = obterTurmasSelecionadasWaSeller();
       const tituloEl = document.getElementById('ws-origem-titulo');
 
-      // Atualiza título do resumo e nome do arquivo conforme as turmas marcadas
       if (wsOrigemAtual === 'banco') {
         if (filtroTurmas.todasMarcadas || filtroTurmas.totalDisponiveis === 0) {
           tituloEl.innerText = 'Origem: Banco de Alunos (Todas as Turmas)';
@@ -1489,7 +1971,8 @@ function abrirModalWaSeller(origem) {
         wsNomeArquivoBase = `WaSeller_${(dadosRelatorioGlobal.tituloForm || 'Formulario').substring(0, 24).replace(/[^a-zA-Z0-9]/g, '_')}`;
       }
 
-      const { cabecalho, linhas, totalAlunos, duplicadosIgnorados } = montarMatrizWaSeller();
+      wsMatrizAtual = montarMatrizWaSeller();
+      const { cabecalho, linhas, totalAlunos, duplicadosIgnorados } = wsMatrizAtual;
       const resumo = document.getElementById('ws-resumo-contagem');
       const dupTxt = duplicadosIgnorados > 0 ? ` (${duplicadosIgnorados} duplicado(s) removido(s))` : '';
       resumo.innerText = `${totalAlunos} aluno(s) → ${linhas.length} número(s) pronto(s) para o WaSeller${dupTxt}.`;
@@ -1497,15 +1980,16 @@ function abrirModalWaSeller(origem) {
       const tbl = document.getElementById('ws-preview-table');
       if (linhas.length === 0) {
         tbl.innerHTML = `<tr><td style="text-align:center; color:#999; padding:15px;">Nenhum número válido encontrado com os filtros atuais.</td></tr>`;
-        return;
+      } else {
+        let html = '<thead><tr>' + cabecalho.map(h => `<th>${escapeAttr(h)}</th>`).join('') + '</tr></thead><tbody>';
+        linhas.slice(0, 3).forEach(row => {
+          html += '<tr>' + row.map(cell => `<td>${escapeAttr(cell)}</td>`).join('') + '</tr>';
+        });
+        html += '</tbody>';
+        tbl.innerHTML = html;
       }
 
-      let html = '<thead><tr>' + cabecalho.map(h => `<th>${h}</th>`).join('') + '</tr></thead><tbody>';
-      linhas.slice(0, 3).forEach(row => {
-        html += '<tr>' + row.map(cell => `<td>${cell}</td>`).join('') + '</tr>';
-      });
-      html += '</tbody>';
-      tbl.innerHTML = html;
+      validarEAtualizarPreviewMsgWaSeller();
     }
 
     function baixarPlanilhaWaSeller() {
@@ -1537,19 +2021,59 @@ function abrirModalWaSeller(origem) {
         const wb = XLSX.utils.book_new();
         const ws = XLSX.utils.aoa_to_sheet(matrizFinal);
 
-        for (let r = 1; r < matrizFinal.length; r++) {
-          const cellRef = XLSX.utils.encode_cell({ r: r, c: 1 });
-          if (ws[cellRef]) {
-            ws[cellRef].t = 's';
-            ws[cellRef].z = '@';
+        // Todas as células em texto puro (@), padrão WaSeller v5.1
+        const range = XLSX.utils.decode_range(ws['!ref']);
+        for (let r = range.s.r; r <= range.e.r; r++) {
+          for (let c = range.s.c; c <= range.e.c; c++) {
+            const cellRef = XLSX.utils.encode_cell({ r, c });
+            if (ws[cellRef]) {
+              ws[cellRef].v = String(ws[cellRef].v ?? '');
+              ws[cellRef].t = 's';
+              ws[cellRef].z = '@';
+              delete ws[cellRef].w;
+            }
           }
         }
-        ws['!cols'] = cabecalho.map((_, idx) => ({ wch: idx === 0 ? 32 : (idx === 1 ? 18 : 22) }));
-        XLSX.utils.book_append_sheet(wb, ws, "WaSeller");
+        ws['!cols'] = cabecalho.map((_, idx) => ({ wch: idx === 0 ? 18 : (idx === 1 ? 30 : 22) }));
+        XLSX.utils.book_append_sheet(wb, ws, "Envio_WaSeller");
         XLSX.writeFile(wb, `${wsNomeArquivoBase}.xlsx`);
       }
 
-      document.getElementById('modalExportarWaSeller').style.display = 'none';
+      mostrarToast(`Planilha ${wsNomeArquivoBase}.${formato} baixada!`);
+    }
+
+    function baixarMensagemTxtWaSeller() {
+      const texto = document.getElementById('ws-msg-template').value;
+      if (!texto.trim()) {
+        alert("⚠️ Escreva ou selecione uma mensagem antes de baixar o arquivo .txt.");
+        return;
+      }
+      const blob = new Blob([texto], { type: 'text/plain;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `Mensagem_${wsNomeArquivoBase}.txt`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      mostrarToast(`Arquivo Mensagem_${wsNomeArquivoBase}.txt baixado!`);
+    }
+
+    function copiarMensagemWaSeller() {
+      const texto = document.getElementById('ws-msg-template').value;
+      if (!texto.trim()) {
+        alert("⚠️ Escreva ou selecione uma mensagem primeiro.");
+        return;
+      }
+      navigator.clipboard.writeText(texto).then(() => {
+        mostrarToast("Mensagem com #tags copiada para o WaSeller!");
+      }).catch(() => {
+        const ta = document.getElementById('ws-msg-template');
+        ta.select();
+        document.execCommand('copy');
+        mostrarToast("Mensagem copiada!");
+      });
     }
 
     function processarExcelAvulsoWaSeller(input) {
@@ -1685,7 +2209,7 @@ function abrirModalWaSeller(origem) {
         label.style = "display:flex; align-items:center; gap:8px; padding:8px 12px; margin:0; cursor:pointer; font-weight:normal; text-transform:none; letter-spacing:0; border-bottom: 1px solid #F3F4F6;";
         label.onmouseover = function() { this.style.backgroundColor = '#F9FAFB'; };
         label.onmouseout = function() { this.style.backgroundColor = 'transparent'; };
-        label.innerHTML = `<input type="checkbox" class="form-turma-alvo" value="${turma}" onchange="atualizarLabelTurmas()"> ${turma}`;
+        label.innerHTML = `<input type="checkbox" class="form-turma-alvo" value="${escapeAttr(turma)}" onchange="atualizarLabelTurmas()"> ${escapeAttr(turma)}`;
         container.appendChild(label);
       });
       atualizarLabelTurmas();
@@ -1726,7 +2250,7 @@ function abrirModalWaSeller(origem) {
       turmasDisponiveis.forEach((turma, index) => {
         let li = document.createElement('li');
         li.style = "display:flex; justify-content:space-between; padding:12px 15px; border-bottom:1px solid var(--border); align-items:center; background:#FAFAFA;";
-        li.innerHTML = `<span style="font-weight:bold; color:var(--sidebar-bg);">${turma}</span> <button style="color:#DC2626; background:none; border:none; font-size:1.2rem; cursor:pointer;" onclick="removerTurma(${index})" title="Excluir Turma">🗑️</button>`;
+        li.innerHTML = `<span style="font-weight:bold; color:var(--sidebar-bg);">${escapeAttr(turma)}</span> <button style="color:#DC2626; background:none; border:none; font-size:1.2rem; cursor:pointer;" onclick="removerTurma(${index})" title="Excluir Turma">🗑️</button>`;
         ul.appendChild(li);
       });
     }
@@ -1769,13 +2293,13 @@ function abrirModalWaSeller(origem) {
       if (filtroVis) {
         const valAtual = filtroVis.value;
         filtroVis.innerHTML = '<option value="Todas">Todas as Turmas</option>';
-        turmasDisponiveis.forEach(t => filtroVis.innerHTML += `<option value="${t}">${t}</option>`);
+        turmasDisponiveis.forEach(t => filtroVis.innerHTML += `<option value="${escapeAttr(t)}">${escapeAttr(t)}</option>`);
         if (turmasDisponiveis.includes(valAtual) || valAtual === "Todas") filtroVis.value = valAtual;
       }
       if (addCurso) {
         const valAtual = addCurso.value;
         addCurso.innerHTML = '';
-        turmasDisponiveis.forEach(t => addCurso.innerHTML += `<option value="${t}">${t}</option>`);
+        turmasDisponiveis.forEach(t => addCurso.innerHTML += `<option value="${escapeAttr(t)}">${escapeAttr(t)}</option>`);
         if (turmasDisponiveis.includes(valAtual)) addCurso.value = valAtual;
       }
     }
@@ -1977,7 +2501,7 @@ function abrirModalWaSeller(origem) {
     function editarAlunoBanco(trElement) {
       currentEditingMatricula = trElement.dataset.mat;
       document.getElementById('modal-aluno-title').innerText = "Editar Aluno Cadastrado";
-      document.getElementById('add-mat').value = trElement.dataset.mat;
+      document.getElementById('add-mat').value = String(trElement.dataset.mat || '').replace(/\D/g, '');
       document.getElementById('add-nome').value = trElement.dataset.nome;
       document.getElementById('add-curso').value = trElement.dataset.curso;
 
@@ -1988,7 +2512,7 @@ function abrirModalWaSeller(origem) {
         tels.forEach(t => {
           const div = document.createElement('div');
           div.style = "display:flex; gap:10px;";
-          div.innerHTML = `<input type="text" class="add-tel-input" value="${t}" placeholder="(XX) 9XXXX-XXXX" oninput="aplicarMascaraTelefone(this)" style="width:100%;"><button class="btn btn-outline" style="padding:10px 15px; color:#EF4444; border-color:#FCA5A5; background:#FEF2F2; border-radius: 8px;" onclick="this.parentElement.remove()" title="Remover">🗑️</button>`;
+          div.innerHTML = `<input type="text" class="add-tel-input" value="${escapeAttr(t)}" placeholder="(XX) 9XXXX-XXXX" oninput="aplicarMascaraTelefone(this)" style="width:100%;"><button class="btn btn-outline" style="padding:10px 15px; color:#EF4444; border-color:#FCA5A5; background:#FEF2F2; border-radius: 8px;" onclick="this.parentElement.remove()" title="Remover">🗑️</button>`;
           telContainer.appendChild(div);
         });
       }
@@ -2077,105 +2601,281 @@ function abrirModalWaSeller(origem) {
       });
     }
 
+    // =========================================================================
+    // PARSER E GERENCIADOR DE SLOTS DE AGENDAMENTO (SEM PERDA NA EDIÇÃO + ORDEM)
+    // =========================================================================
+
+    function parseSmartSlotText(texto) {
+      const res = { data: '', inicio: '', fim: '', vagas: '' };
+      if (!texto) return res;
+      const str = String(texto);
+
+      const mData = str.match(/(\d{2})\/(\d{2})\/(\d{4})/);
+      if (mData) {
+        res.data = `${mData[3]}-${mData[2]}-${mData[1]}`;
+      }
+
+      const mHora = str.match(/das\s+(\d{2}:\d{2})\s+[àa]s\s+(\d{2}:\d{2})/i);
+      if (mHora) {
+        res.inicio = mHora[1];
+        res.fim = mHora[2];
+      }
+
+      const mVagas = str.match(/restam\s+(-?\d+)\s+vaga/i);
+      if (mVagas) {
+        res.vagas = mVagas[1];
+      }
+      return res;
+    }
+
+    function criarElementoSmartSlot(dados = {}) {
+      const textoInicial = dados.texto || '';
+      const extraido = parseSmartSlotText(textoInicial);
+
+      const dataVal = dados.data || extraido.data || '';
+      const inicioVal = dados.inicio || extraido.inicio || '';
+      const fimVal = dados.fim || extraido.fim || '';
+      const vagasVal = (dados.vagas !== undefined && dados.vagas !== null && String(dados.vagas) !== '')
+        ? String(dados.vagas)
+        : (extraido.vagas || '');
+
+      const div = document.createElement('div');
+      div.className = 'smart-slot';
+      div.innerHTML = `
+        <div class="smart-slot-header">
+          <span class="smart-text-preview opt-val" data-value="${escapeAttr(textoInicial)}">${escapeAttr(textoInicial || 'Preencha data e hora...')}</span>
+          <div class="smart-slot-actions">
+            <button type="button" class="slot-move-btn" onclick="moverOpcaoCima(this)" title="Mover para cima">↑</button>
+            <button type="button" class="slot-move-btn" onclick="moverOpcaoBaixo(this)" title="Mover para baixo">↓</button>
+            <button type="button" style="color:#DC2626; background:none; border:none; font-weight:bold; cursor:pointer; padding:4px 6px;" onclick="this.closest('.smart-slot').remove()">X Remover</button>
+          </div>
+        </div>
+        <div class="smart-slot-inputs">
+          <input type="date" class="smart-date" value="${escapeAttr(dataVal)}" onchange="updateSmartText(this)" style="flex:2;">
+          <input type="time" class="smart-start" value="${escapeAttr(inicioVal)}" onchange="updateSmartText(this)" style="flex:1.5;">
+          <span style="font-weight:bold; color:var(--text-light);">às</span>
+          <input type="time" class="smart-end" value="${escapeAttr(fimVal)}" onchange="updateSmartText(this)" style="flex:1.5;">
+          <input type="number" class="smart-vacancies" value="${escapeAttr(vagasVal)}" placeholder="Vagas" style="flex:1;" onchange="updateSmartText(this)" oninput="updateSmartText(this)">
+        </div>
+      `;
+
+      if (dataVal && inicioVal && fimVal && !textoInicial) {
+        updateSmartText(div.querySelector('.smart-date'));
+      }
+      return div;
+    }
+
+    function criarElementoOpcaoNormal(icon, texto = '', optCount = 1) {
+      const div = document.createElement('div');
+      div.className = 'option-row';
+      div.innerHTML = `
+        <span style="color:var(--text-light); width:20px;">${icon === '1.' ? optCount + '.' : icon}</span>
+        <input type="text" class="opt-val normal-opt" value="${escapeAttr(texto)}" placeholder="Opção ${optCount}">
+        <button type="button" class="slot-move-btn" onclick="moverOpcaoCima(this)" title="Mover para cima">↑</button>
+        <button type="button" class="slot-move-btn" onclick="moverOpcaoBaixo(this)" title="Mover para baixo">↓</button>
+        <button type="button" style="color:#DC2626; background:none; border:none; cursor:pointer; font-weight:bold; padding:4px 8px;" onclick="this.parentElement.remove()">X</button>
+      `;
+      return div;
+    }
+
+    function moverOpcaoCima(btn) {
+      const item = btn.closest('.smart-slot, .option-row');
+      if (item && item.previousElementSibling) {
+        item.parentNode.insertBefore(item, item.previousElementSibling);
+      }
+    }
+
+    function moverOpcaoBaixo(btn) {
+      const item = btn.closest('.smart-slot, .option-row');
+      if (item && item.nextElementSibling) {
+        item.parentNode.insertBefore(item.nextElementSibling, item);
+      }
+    }
+
+    function ordenarOpcoesCronologicamente(btnEl) {
+      const configDiv = btnEl.closest('.question-config');
+      const container = configDiv.querySelector('.options-container');
+      if (!container) return;
+
+      const itens = Array.from(container.children);
+      if (itens.length <= 1) return;
+
+      const getChaveOrdenacao = (el) => {
+        if (!el.classList.contains('smart-slot')) {
+          return 'ZZZZ_NORMAL';
+        }
+        const dInp = el.querySelector('.smart-date')?.value || '';
+        const sInp = el.querySelector('.smart-start')?.value || '';
+        const eInp = el.querySelector('.smart-end')?.value || '';
+        if (dInp || sInp) {
+          return `${dInp || '9999-99-99'} ${sInp || '99:99'} ${eInp || '99:99'}`;
+        }
+        const txt = el.querySelector('.smart-text-preview')?.getAttribute('data-value') || el.querySelector('.smart-text-preview')?.innerText || '';
+        const parsed = parseSmartSlotText(txt);
+        return `${parsed.data || '9999-99-99'} ${parsed.inicio || '99:99'} ${parsed.fim || '99:99'}`;
+      };
+
+      itens.sort((a, b) => getChaveOrdenacao(a).localeCompare(getChaveOrdenacao(b)));
+      itens.forEach(item => container.appendChild(item));
+      mostrarToast("📅 Horários organizados em ordem cronológica (data e hora)!");
+    }
+
     function carregarFormularioParaEdicao(formId) {
       currentEditingFormId = formId;
       switchTab('nova-pratica', document.getElementById('menu-formularios'));
       document.getElementById('form-editor-title').innerText = "✏️ Editando Formulário Existente";
       const container = document.getElementById('questions-container');
       container.innerHTML = '<p style="color:#999; text-align:center; padding:30px;">⏳ Carregando estrutura da nuvem...</p>';
+
       fetch(API_URL + "?action=buscarConfigFormulario&id=" + formId)
         .then(r => r.json())
         .then(resultadoJson => {
           const form = typeof resultadoJson === 'string' ? JSON.parse(resultadoJson) : resultadoJson;
-          document.getElementById('form-title').value = form.titulo || "";
-          document.getElementById('form-inst').value = form.inst || "";
-          document.getElementById('form-prof').value = form.prof || "";
-          document.getElementById('form-duracao').value = form.duracao || "";
-          document.getElementById('form-local').value = form.local || "";
-          document.getElementById('form-datalimite').value = form.prazoRaw || "";
-          container.innerHTML = '';
+          let editData = null;
+
           try {
-            let editData = null;
-            let decodedData = decodeURIComponent(form.jsonPerguntas || form.htmlProva);
-            try { let rawParse = JSON.parse(decodedData); if (rawParse && rawParse.perguntas) editData = rawParse; } catch (e) {}
+            let decodedData = decodeURIComponent(form.jsonPerguntas || form.htmlProva || '');
+            try {
+              let rawParse = JSON.parse(decodedData);
+              if (rawParse && rawParse.perguntas) editData = rawParse;
+            } catch (e) {}
+
             if (!editData) {
               let parser = new DOMParser();
               let doc = parser.parseFromString(decodedData, 'text/html');
               let hiddenDiv = doc.getElementById('form-edit-data-hidden');
               if (hiddenDiv) {
                 let b64 = hiddenDiv.getAttribute('data-payload');
-                if (b64) { editData = JSON.parse(decodeURIComponent(escape(atob(b64)))); }
-                else { let content = hiddenDiv.innerText || hiddenDiv.textContent; editData = JSON.parse(decodeURIComponent(content.trim())); }
+                if (b64) {
+                  editData = JSON.parse(decodeURIComponent(escape(atob(b64))));
+                } else {
+                  let content = hiddenDiv.innerText || hiddenDiv.textContent;
+                  editData = JSON.parse(decodeURIComponent(content.trim()));
+                }
               } else {
                 let matchScript = decodedData.match(/<script type="application\/json" id="form-edit-data">([\s\S]*?)<\/script>/);
-                if (matchScript) { editData = JSON.parse(matchScript[1]); }
+                if (matchScript) {
+                  editData = JSON.parse(matchScript[1]);
+                }
               }
             }
-            if (editData) {
-              if (editData.desc) document.getElementById('form-desc').innerHTML = editData.desc;
-              if (editData.descFinal) document.getElementById('form-desc-final').innerHTML = editData.descFinal;
-              if (editData.mode) { document.querySelectorAll('input[name="form-mode"]').forEach(radio => { if (radio.value === editData.mode) radio.checked = true; }); }
-              if (editData.contato) { document.querySelectorAll('input[name="form-contato"]').forEach(radio => { if (radio.value === editData.contato) radio.checked = true; }); }
-              if (form.turmasArray) {
-                form.turmasArray.forEach(t => { if (!turmasDisponiveis.includes(t)) turmasDisponiveis.push(t); });
-                turmasDisponiveis.sort();
-                renderizarDropdownTurmas();
-                document.querySelectorAll('.form-turma-alvo').forEach(cb => { cb.checked = form.turmasArray.includes(cb.value); });
-                atualizarLabelTurmas();
-              }
-              if (editData.perguntas && editData.perguntas.length > 0) {
-                editData.perguntas.forEach(q => {
-                  addQuestion();
-                  let cards = document.querySelectorAll('.question-card');
-                  let lastCard = cards[cards.length - 1];
-                  lastCard.querySelector('.q-title').value = q.titulo;
-                  lastCard.querySelector('.q-type').value = q.tipo;
-                  if (lastCard.querySelector('.q-required')) lastCard.querySelector('.q-required').checked = q.obrigatorio;
-                  changeQuestionType(lastCard.querySelector('.q-type'));
-                  if (['multiple', 'checkbox', 'dropdown'].includes(q.tipo) && q.opcoes) {
-                    let optContainer = lastCard.querySelector('.options-container');
-                    optContainer.innerHTML = '';
-                    q.opcoes.forEach(op => {
-                      if (op.isSmart) {
-                        let div = document.createElement('div'); div.className = 'smart-slot';
-                        div.innerHTML = `<div style="display:flex; justify-content:space-between; align-items:center; border-bottom: 1px solid #FAD7A1; padding-bottom: 8px; margin-bottom: 10px;"><span class="smart-text-preview opt-val" data-value="${op.texto}">${op.texto}</span><button style="color:red; background:none; border:none; font-weight:bold; cursor:pointer;" onclick="this.closest('.smart-slot').remove()">X Remover</button></div><div class="smart-slot-inputs"><input type="date" class="smart-date" onchange="updateSmartText(this)" style="flex:2;"><input type="time" class="smart-start" onchange="updateSmartText(this)" style="flex:1.5;"> <span style="font-weight:bold; color:var(--text-light);">às</span> <input type="time" class="smart-end" onchange="updateSmartText(this)" style="flex:1.5;"><input type="number" class="smart-vacancies" placeholder="Vagas" style="flex:1;" onchange="updateSmartText(this)"></div>`;
-                        optContainer.appendChild(div);
-                      } else {
-                        let div = document.createElement('div'); div.className = 'option-row';
-                        div.innerHTML = `<span style="color:var(--text-light); width:20px;">○</span><input type="text" class="opt-val normal-opt" value="${op.texto}"><button style="color:red; background:none; border:none; cursor:pointer;" onclick="this.parentElement.remove()">X</button>`;
-                        optContainer.appendChild(div);
-                      }
-                    });
-                  } else if (q.tipo === 'short' && q.validacao) {
-                    lastCard.querySelector('.short-validation').value = q.validacao;
-                  } else if (q.tipo === 'linear') {
-                    if (q.min) lastCard.querySelector('.lin-min').value = q.min;
-                    if (q.max) lastCard.querySelector('.lin-max').value = q.max;
-                    if (q.minLbl) lastCard.querySelector('.lin-min-label').value = q.minLbl;
-                    if (q.maxLbl) lastCard.querySelector('.lin-max-label').value = q.maxLbl;
-                  } else if (q.tipo === 'rating') {
-                    if (q.max) lastCard.querySelector('.rating-max').value = q.max;
-                    if (q.icon) lastCard.querySelector('.rating-icon').value = q.icon;
-                  } else if (q.tipo === 'grid') {
-                    let rc = lastCard.querySelector('.rows-container');
-                    let cc = lastCard.querySelector('.cols-container');
-                    rc.innerHTML = ''; cc.innerHTML = '';
-                    if (q.linhas) q.linhas.forEach(l => {
-                      let div = document.createElement('div'); div.className = 'option-row'; div.innerHTML = `<input type="text" class="grid-row-val" value="${l}"><button style="color:red; background:none; border:none;" onclick="this.parentElement.remove()">X</button>`; rc.appendChild(div);
-                    });
-                    if (q.colunas) q.colunas.forEach(c => {
-                      let div = document.createElement('div'); div.className = 'option-row'; div.innerHTML = `<input type="text" class="grid-col-val" value="${c}"><button style="color:red; background:none; border:none;" onclick="this.parentElement.remove()">X</button>`; cc.appendChild(div);
-                    });
-                  }
-                });
-              } else { addQuestion(); }
-            } else { addQuestion(); }
           } catch (e) {
             console.error("Erro no parser da edição:", e);
+          }
+
+          // Restaura Informações Gerais dando prioridade ao editData salvo (fallback para form.*)
+          document.getElementById('form-title').value = (editData && editData.titulo) || form.titulo || "";
+          document.getElementById('form-inst').value = (editData && editData.inst) || form.inst || "";
+          document.getElementById('form-prof').value = (editData && editData.prof) || form.prof || "";
+          document.getElementById('form-duracao').value = (editData && editData.duracao) || form.duracao || "";
+
+          const localVal = (editData && editData.local) || form.local || "";
+          const selectLocal = document.getElementById('form-local');
+          if (localVal) {
+            let existeOp = Array.from(selectLocal.options).some(o => o.value === localVal || o.text === localVal);
+            if (!existeOp) {
+              const opt = document.createElement('option');
+              opt.value = localVal;
+              opt.text = localVal;
+              selectLocal.appendChild(opt);
+            }
+            selectLocal.value = localVal;
+          }
+
+          let prazoFinal = (editData && editData.prazo) || form.prazoRaw || "";
+          if (typeof prazoFinal === 'string' && prazoFinal.includes('/')) {
+            const p = prazoFinal.split('/');
+            if (p.length === 3) prazoFinal = `${p[2]}-${p[1].padStart(2, '0')}-${p[0].padStart(2, '0')}`;
+          }
+          document.getElementById('form-datalimite').value = prazoFinal;
+
+          // Turmas
+          const turmasCarregar = (editData && Array.isArray(editData.turmas) && editData.turmas.length > 0)
+            ? editData.turmas
+            : (form.turmasArray || []);
+          if (turmasCarregar.length > 0) {
+            turmasCarregar.forEach(t => { if (t && !turmasDisponiveis.includes(t)) turmasDisponiveis.push(t); });
+            turmasDisponiveis.sort();
+            renderizarDropdownTurmas();
+            document.querySelectorAll('.form-turma-alvo').forEach(cb => { cb.checked = turmasCarregar.includes(cb.value); });
+            atualizarLabelTurmas();
+          }
+
+          // Diretrizes, Orientações Finais, Modo e Contato
+          if (editData && editData.desc !== undefined) document.getElementById('form-desc').innerHTML = editData.desc;
+          else if (form.desc) document.getElementById('form-desc').innerHTML = form.desc;
+
+          if (editData && editData.descFinal !== undefined) document.getElementById('form-desc-final').innerHTML = editData.descFinal;
+
+          const modoCarregar = (editData && editData.mode) || form.mode || 'single';
+          document.querySelectorAll('input[name="form-mode"]').forEach(radio => { radio.checked = (radio.value === modoCarregar); });
+
+          if (editData && editData.contato) {
+            document.querySelectorAll('input[name="form-contato"]').forEach(radio => { radio.checked = (radio.value === editData.contato); });
+          }
+
+          // Perguntas
+          container.innerHTML = '';
+          const listaPerguntas = (editData && Array.isArray(editData.perguntas) && editData.perguntas.length > 0)
+            ? editData.perguntas
+            : (form.perguntas || []);
+
+          if (listaPerguntas.length > 0) {
+            listaPerguntas.forEach(q => {
+              addQuestion();
+              let cards = document.querySelectorAll('.question-card');
+              let lastCard = cards[cards.length - 1];
+              lastCard.querySelector('.q-title').value = q.titulo || '';
+              lastCard.querySelector('.q-type').value = q.tipo || 'short';
+              if (lastCard.querySelector('.q-required')) lastCard.querySelector('.q-required').checked = !!q.obrigatorio;
+              changeQuestionType(lastCard.querySelector('.q-type'));
+
+              if (['multiple', 'checkbox', 'dropdown'].includes(q.tipo) && q.opcoes) {
+                const icon = q.tipo === 'dropdown' ? '1.' : (q.tipo === 'checkbox' ? '☐' : '○');
+                let optContainer = lastCard.querySelector('.options-container');
+                optContainer.innerHTML = '';
+                q.opcoes.forEach((op, idxOp) => {
+                  if (op.isSmart) {
+                    optContainer.appendChild(criarElementoSmartSlot(op));
+                  } else {
+                    optContainer.appendChild(criarElementoOpcaoNormal(icon, op.texto || '', idxOp + 1));
+                  }
+                });
+              } else if (q.tipo === 'short' && q.validacao) {
+                lastCard.querySelector('.short-validation').value = q.validacao;
+              } else if (q.tipo === 'linear') {
+                if (q.min !== undefined) lastCard.querySelector('.lin-min').value = q.min;
+                if (q.max !== undefined) lastCard.querySelector('.lin-max').value = q.max;
+                if (q.minLbl !== undefined) lastCard.querySelector('.lin-min-label').value = q.minLbl;
+                if (q.maxLbl !== undefined) lastCard.querySelector('.lin-max-label').value = q.maxLbl;
+              } else if (q.tipo === 'rating') {
+                if (q.max !== undefined) lastCard.querySelector('.rating-max').value = q.max;
+                if (q.icon !== undefined) lastCard.querySelector('.rating-icon').value = q.icon;
+              } else if (q.tipo === 'grid') {
+                let rc = lastCard.querySelector('.rows-container');
+                let cc = lastCard.querySelector('.cols-container');
+                rc.innerHTML = ''; cc.innerHTML = '';
+                if (q.linhas) q.linhas.forEach(l => {
+                  let div = document.createElement('div'); div.className = 'option-row';
+                  div.innerHTML = `<input type="text" class="grid-row-val" value="${escapeAttr(l)}"><button style="color:red; background:none; border:none;" onclick="this.parentElement.remove()">X</button>`;
+                  rc.appendChild(div);
+                });
+                if (q.colunas) q.colunas.forEach(c => {
+                  let div = document.createElement('div'); div.className = 'option-row';
+                  div.innerHTML = `<input type="text" class="grid-col-val" value="${escapeAttr(c)}"><button style="color:red; background:none; border:none;" onclick="this.parentElement.remove()">X</button>`;
+                  cc.appendChild(div);
+                });
+              }
+            });
+          } else {
             addQuestion();
           }
         })
-        .catch(e => console.error(e));
+        .catch(e => {
+          console.error(e);
+          container.innerHTML = '';
+          addQuestion();
+        });
     }
 
     function duplicarFormulario(formId) {
@@ -2618,7 +3318,6 @@ function abrirModalWaSeller(origem) {
           return;
         }
 
-        // Detecta automaticamente se a linha 1 é cabeçalho ou já começa com aluno
         const primeiraCelula = String(rows[0][0] || '').trim();
         const linhaInicial = (!/\d/.test(primeiraCelula) || /matr|cod|id|aluno|nome/i.test(primeiraCelula)) ? 1 : 0;
 
@@ -2733,8 +3432,10 @@ function abrirModalWaSeller(origem) {
     }
 
     function salvarAlunoManual() {
-      const matBruta = document.getElementById('add-mat').value.replace(/[\u200B-\u200D\uFEFF\u00A0]/g, '').trim();
-      const mat = matBruta.replace(/\D/g, '') || matBruta;
+      const matInput = document.getElementById('add-mat');
+      const mat = matInput.value.replace(/\D/g, '').trim();
+      matInput.value = mat;
+
       const nome = document.getElementById('add-nome').value.trim();
       const curso = document.getElementById('add-curso').value;
 
@@ -2750,7 +3451,9 @@ function abrirModalWaSeller(origem) {
       });
       const horStrParaPlanilha = horarios.join('\n');
 
-      if (!mat || !nome) { alert("Preencha ao menos Matrícula e Nome!"); return; }
+      if (!mat) { alert("⚠️ A matrícula deve conter apenas números e não pode ficar vazia!"); matInput.focus(); return; }
+      if (!nome) { alert("⚠️ Preencha o Nome Completo do aluno!"); return; }
+
       const param = { mat: mat, nome: nome, curso: curso, telefones: telStrParaPlanilha, horarios: horStrParaPlanilha, matOriginal: currentEditingMatricula };
 
       const btnSalvar = document.querySelector('#modalAddAluno button[onclick="salvarAlunoManual()"]');
@@ -2764,7 +3467,7 @@ function abrirModalWaSeller(origem) {
       .then(() => {
         if (btnSalvar) { btnSalvar.disabled = false; btnSalvar.innerText = "Salvar Aluno na Base"; }
         document.getElementById('modalAddAluno').style.display = 'none';
-        alert("Base acadêmica atualizada com sucesso!");
+        mostrarToast("✅ Base acadêmica atualizada com sucesso!");
         fetch(API_URL + "?action=buscarAlunos").then(r => r.json()).then(renderizarBancoDeAlunos);
       })
       .catch(() => {
@@ -2853,17 +3556,22 @@ function abrirModalWaSeller(origem) {
         configDiv.innerHTML = `<div style="display:flex; gap:20px;"><div style="flex:1;"><h4 style="margin-top:0;">Linhas</h4><div class="rows-container"><div class="option-row"><input type="text" class="grid-row-val" placeholder="Linha 1"></div></div><button class="add-btn-text" onclick="addGridItem(this, 'Linha')">+ Linha</button></div><div style="flex:1;"><h4 style="margin-top:0;">Colunas</h4><div class="cols-container"><div class="option-row"><input type="text" class="grid-col-val" placeholder="Coluna 1"></div></div><button class="add-btn-text" onclick="addGridItem(this, 'Coluna')">+ Coluna</button></div></div>`;
       } else if (['multiple', 'checkbox', 'dropdown'].includes(type)) {
         const icon = type === 'dropdown' ? '1.' : (type === 'checkbox' ? '☐' : '○');
-        configDiv.innerHTML = `<div class="options-container"><div class="option-row"><span style="color:var(--text-light); width:20px;">${icon}</span><input type="text" class="opt-val normal-opt" placeholder="Opção 1"><button style="color:red; background:none; border:none; cursor:pointer;" onclick="this.parentElement.remove()">X</button></div></div><button class="add-btn-text" onclick="addNormalOption(this, '${icon}')">+ Adicionar Opção Normal</button><button class="add-btn-text" style="color:var(--secondary); border:1px solid var(--secondary); padding:5px 10px; border-radius:4px; margin-left:10px;" onclick="addSmartOption(this)">📅 + Opção de Agendamento</button>`;
+        configDiv.innerHTML = `
+          <div class="options-container"></div>
+          <div class="options-toolbar">
+            <button type="button" class="add-btn-text" onclick="addNormalOption(this, '${icon}')">+ Adicionar Opção Normal</button>
+            <button type="button" class="add-btn-text" style="color:var(--secondary); border:1px solid var(--secondary); padding:6px 12px; border-radius:6px;" onclick="addSmartOption(this)">📅 + Opção de Agendamento</button>
+            <button type="button" class="add-btn-text" style="color:var(--waseller); border:1px solid var(--waseller); padding:6px 12px; border-radius:6px; background:#F0FDFA;" onclick="ordenarOpcoesCronologicamente(this)">⇅ Ordenar por Data e Hora</button>
+          </div>
+        `;
+        configDiv.querySelector('.options-container').appendChild(criarElementoOpcaoNormal(icon, '', 1));
       }
     }
 
     function addNormalOption(btnEl, icon) {
-      const container = btnEl.parentElement.querySelector('.options-container');
+      const container = btnEl.closest('.question-config').querySelector('.options-container');
       const optCount = container.querySelectorAll('.option-row, .smart-slot').length + 1;
-      const newRow = document.createElement('div');
-      newRow.className = 'option-row';
-      newRow.innerHTML = `<span style="color:var(--text-light); width:20px;">${icon === '1.' ? optCount + '.' : icon}</span><input type="text" class="opt-val normal-opt" placeholder="Opção ${optCount}"><button style="color:red; background:none; border:none; cursor:pointer;" onclick="this.parentElement.remove()">X</button>`;
-      container.appendChild(newRow);
+      container.appendChild(criarElementoOpcaoNormal(icon, '', optCount));
     }
 
     function addGridItem(btnEl, label) {
@@ -2877,16 +3585,16 @@ function abrirModalWaSeller(origem) {
     }
 
     function addSmartOption(btnEl) {
-      const container = btnEl.parentElement.querySelector('.options-container');
-      const newRow = document.createElement('div');
-      newRow.className = 'smart-slot';
-      newRow.innerHTML = `<div style="display:flex; justify-content:space-between; align-items:center; border-bottom: 1px solid #F5E9BE; padding-bottom: 8px; margin-bottom: 10px;"><span class="smart-text-preview opt-val">Preencha data e hora...</span><button style="color:red; background:none; border:none; font-weight:bold; cursor:pointer;" onclick="this.closest('.smart-slot').remove()">X Remover</button></div><div class="smart-slot-inputs"><input type="date" class="smart-date" onchange="updateSmartText(this)" style="flex:2;"><input type="time" class="smart-start" onchange="updateSmartText(this)" style="flex:1.5;"> <span style="font-weight:bold; color:var(--text-light);">às</span> <input type="time" class="smart-end" onchange="updateSmartText(this)" style="flex:1.5;"><input type="number" class="smart-vacancies" placeholder="Vagas" style="flex:1;" onchange="updateSmartText(this)"></div>`;
-      container.appendChild(newRow);
+      const container = btnEl.closest('.question-config').querySelector('.options-container');
+      container.appendChild(criarElementoSmartSlot({}));
     }
 
     function updateSmartText(inputEl) {
       const slot = inputEl.closest('.smart-slot');
-      const d = slot.querySelector('.smart-date').value, s = slot.querySelector('.smart-start').value, e = slot.querySelector('.smart-end').value, v = slot.querySelector('.smart-vacancies').value;
+      const d = slot.querySelector('.smart-date').value;
+      const s = slot.querySelector('.smart-start').value;
+      const e = slot.querySelector('.smart-end').value;
+      const v = slot.querySelector('.smart-vacancies').value;
       if (d && s && e) {
         const dateObj = new Date(d + 'T12:00:00');
         const dias = ['Domingo', 'Segunda-feira', 'Terça-feira', 'Quarta-feira', 'Quinta-feira', 'Sexta-feira', 'Sábado'];
@@ -2894,7 +3602,7 @@ function abrirModalWaSeller(origem) {
         const mes = String(dateObj.getMonth() + 1).padStart(2, '0');
         const ano = dateObj.getFullYear();
         const prev = slot.querySelector('.smart-text-preview');
-        prev.innerText = `Dia ${dia}/${mes}/${ano} (${dias[dateObj.getDay()]}) – das ${s} às ${e}${v ? ` | restam ${v} vagas` : ''}`;
+        prev.innerText = `Dia ${dia}/${mes}/${ano} (${dias[dateObj.getDay()]}) – das ${s} às ${e}${v !== '' ? ` | restam ${v} vagas` : ''}`;
         prev.setAttribute('data-value', prev.innerText);
       }
     }
@@ -2976,13 +3684,13 @@ function abrirModalWaSeller(origem) {
         } else if (['multiple', 'checkbox'].includes(qType)) {
           card.querySelectorAll('.opt-val').forEach(opt => {
             const val = opt.classList.contains('normal-opt') ? opt.value : opt.getAttribute('data-value');
-            if (val) qHtml += `<label style="display:flex; align-items:center; margin-bottom:12px; cursor:pointer;"><input class="input-ans" type="${qType === 'multiple' ? 'radio' : 'checkbox'}" name="${qId}" value="${val}" style="margin-right:10px; width:18px; height:18px;"> ${val}</label>`;
+            if (val) qHtml += `<label style="display:flex; align-items:center; margin-bottom:12px; cursor:pointer;"><input class="input-ans" type="${qType === 'multiple' ? 'radio' : 'checkbox'}" name="${qId}" value="${escapeAttr(val)}" style="margin-right:10px; width:18px; height:18px;"> ${val}</label>`;
           });
         } else if (qType === 'dropdown') {
           qHtml += `<select class="input-ans" name="${qId}" style="width:100%; max-width:400px;"><option value="">Escolha uma opção...</option>`;
           card.querySelectorAll('.opt-val').forEach(opt => {
             const val = opt.classList.contains('normal-opt') ? opt.value : opt.getAttribute('data-value');
-            if (val) qHtml += `<option value="${val}">${val}</option>`;
+            if (val) qHtml += `<option value="${escapeAttr(val)}">${val}</option>`;
           });
           qHtml += `</select>`;
         } else if (qType === 'linear') {
@@ -3100,8 +3808,27 @@ function abrirModalWaSeller(origem) {
         if (['multiple', 'checkbox', 'dropdown'].includes(pObj.tipo)) {
           card.querySelectorAll('.opt-val').forEach(opt => {
             let isSmart = opt.classList.contains('smart-text-preview');
-            let txt = isSmart ? opt.getAttribute('data-value') : opt.value;
-            if (txt) pObj.opcoes.push({ texto: txt, isSmart: isSmart });
+            if (isSmart) {
+              const slot = opt.closest('.smart-slot');
+              let txt = opt.getAttribute('data-value') || '';
+              const dVal = slot?.querySelector('.smart-date')?.value || '';
+              const sVal = slot?.querySelector('.smart-start')?.value || '';
+              const eVal = slot?.querySelector('.smart-end')?.value || '';
+              const vVal = slot?.querySelector('.smart-vacancies')?.value || '';
+              if (txt) {
+                pObj.opcoes.push({
+                  texto: txt,
+                  isSmart: true,
+                  data: dVal,
+                  inicio: sVal,
+                  fim: eVal,
+                  vagas: vVal
+                });
+              }
+            } else {
+              let txt = opt.value;
+              if (txt) pObj.opcoes.push({ texto: txt, isSmart: false });
+            }
           });
         } else if (pObj.tipo === 'short') {
           pObj.validacao = card.querySelector('.short-validation').value;
@@ -3125,6 +3852,13 @@ function abrirModalWaSeller(origem) {
       const htmlHtml = buildStudentViewHTML();
 
       const editData = {
+        titulo: titulo,
+        inst: inst,
+        prof: prof,
+        duracao: duracao,
+        local: local,
+        prazo: prazo,
+        turmas: turmasAlvo,
         perguntas: estruturaPerguntas,
         desc: descText,
         descFinal: descFinal,
